@@ -2,7 +2,7 @@
 
 One section per member: 3 to 5 key prompts, and one AI mistake.
 
-## TODO name (Notes Library, storage and LLM wrapper)
+## Priyanshu Tiwari (Notes Library, storage and LLM wrapper)
 
 ### Key prompts
 
@@ -16,7 +16,7 @@ One section per member: 3 to 5 key prompts, and one AI mistake.
 - **How I noticed:**
 - **How I fixed it:**
 
-## TODO name (Study View)
+## Sowmya (Study View)
 
 ### Key prompts
 
@@ -30,7 +30,7 @@ One section per member: 3 to 5 key prompts, and one AI mistake.
 - **How I noticed:**
 - **How I fixed it:**
 
-## TODO name (Quiz Setup and Quiz)
+## Gulshan Kumar (Quiz Setup and Quiz)
 
 ### Key prompts
 
@@ -44,7 +44,7 @@ One section per member: 3 to 5 key prompts, and one AI mistake.
 - **How I noticed:**
 - **How I fixed it:**
 
-## TODO name (Results and Progress Dashboard)
+## Aditya Kumar (Results and Progress Dashboard)
 
 ### Key prompts
 

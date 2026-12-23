@@ -23,10 +23,10 @@ To check the keys, run `python check_keys.py`. To run the tests, run
 
 | Member | GitHub username | Module owned |
 |---|---|---|
-| TODO | priyanshu152004-artist | Notes Library, storage and LLM wrapper |
-| TODO | TODO | Study View |
-| TODO | TODO | Quiz Setup and Quiz |
-| TODO | TODO | Results and Progress Dashboard |
+| Priyanshu Tiwari | priyanshu152004-artist | Notes Library, storage and LLM wrapper |
+| Sowmya | GadheSowmya | Study View |
+| Gulshan Kumar | gulshanbabu819 | Quiz Setup and Quiz |
+| Aditya Kumar | killingcammand | Results and Progress Dashboard |
 
 ## How it works
 
