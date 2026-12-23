@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Study{% endblock %}
+{% block content %}
+<h1>Study</h1>
+{% for note in notes %}
+<article class="card">
+  <h2>{{ note.title }}</h2>
+  <p class="muted">{{ note.subject }}</p>
+  <a class="button" href="{{ url_for('study.view', note_id=note.id) }}">Study this note</a>
+</article>
+{% else %}
+<p>You have no notes yet. <a href="{{ url_for('notes.library') }}">Add one first</a>.</p>
+{% endfor %}
+{% endblock %}
