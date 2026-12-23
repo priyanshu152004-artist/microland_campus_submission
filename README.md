@@ -15,7 +15,9 @@ cp .env.example .env            # Windows: copy .env.example .env
 python app.py                   # open http://127.0.0.1:5001
 ```
 
-Add your LLM keys and models to `.env`. The three sample notes load on first run.
+Add your LLM keys to `.env`. The three sample notes load on first run.
+To check the keys, run `python check_keys.py`. To run the tests, run
+`python -m unittest discover tests`.
 
 ## Team
 
@@ -29,7 +31,7 @@ Add your LLM keys and models to `.env`. The three sample notes load on first run
 ## How it works
 
 - **Stack:** Flask, SQLite (`studybuddy.db`), HTML and JavaScript.
-- **LLM:** Gemini (model: TODO) as primary, Groq `openai/gpt-oss-20b` as backup.
+- **LLM:** Gemini `gemini-3.1-flash-lite` as primary, Groq `openai/gpt-oss-20b` as backup.
 - **Bad AI output:** every reply is validated in code. We retry once per
   provider, then switch to the backup, then show a clear message.
 
