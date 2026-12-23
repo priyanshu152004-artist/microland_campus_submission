@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block head %}
+<style>
+  .chart { width: 100%; max-width: 760px; height: auto; }
+  .chart text { font-size: 12px; fill: var(--muted); }
+  .chart .value { fill: var(--ink); font-weight: 600; }
+  .chart .grid { stroke: var(--line); }
+  .chart polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .chart circle { fill: var(--accent); }
+  .table-wrap { overflow-x: auto; }
+</style>
+{% endblock %}
+{% block content %}
+<h1>{{ profile_name }}'s progress</h1>
+{% if history %}
+<section class="card">
+  <h2>Score trend</h2>
+  <svg class="chart" viewBox="0 0 {{ width }} {{ height }}" role="img"
+       aria-label="Scores from oldest to newest: {{ points|map(attribute='percent')|join('%, ') }}%">
+    {% for value in (0, 50, 100) %}
+    {% set y = padding + (height - 2 * padding) * (100 - value) / 100 %}
+    <line class="grid" x1="{{ padding }}" x2="{{ width - padding }}" y1="{{ y }}" y2="{{ y }}"/>
+    <text x="0" y="{{ y + 4 }}">{{ value }}%</text>
+    {% endfor %}
+    <polyline points="{% for p in points %}{{ p.x }},{{ p.y }} {% endfor %}"/>
+    {% for p in points %}
+    <circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.5"/>
+    {% if points|length <= 12 %}
+    <text class="value" x="{{ p.x }}" y="{{ p.y - 11 }}" text-anchor="middle">{{ p.percent }}%</text>
+    <text x="{{ p.x }}" y="{{ height - 8 }}" text-anchor="middle">#{{ loop.index }}</text>
+    {% endif %}
+    {% endfor %}
+  </svg>
+  {% if history|length == 1 %}<p class="muted">Take another quiz to see a trend.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Weak topics</h2>
+  <p class="muted">Below {{ weak_below }}% across all attempts, weakest first.</p>
+  {% if weak %}
+  <table>
+    <thead><tr><th>Topic</th><th>Correct</th><th>Score</th></tr></thead>
+    <tbody>
+      {% for item in weak %}
+      <tr><td>{{ item.topic }}</td><td>{{ item.correct }} / {{ item.total }}</td><td class="bad">{{ item.percent }}%</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="good">No weak topics right now.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Attempt history</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Note</th><th>Date</th><th>Difficulty</th><th>Score</th><th></th></tr></thead>
+    <tbody>
+      {% for a in history %}
+      <tr><td>{{ loop.revindex }}</td><td>{{ a.note_title }}</td><td>{{ a.created_at|nice_date }}</td><td>{{ a.difficulty|capitalize }}</td>
+        <td>{{ a.score }} / {{ a.total }} ({{ a.percent }}%)</td>
+        <td><a href="{{ url_for('progress.results', attempt_id=a.id) }}">View results</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% else %}
+<p>No attempts yet. <a href="{{ url_for('quiz.setup') }}">Take your first quiz</a>.</p>
+{% endif %}
+{% endblock %}

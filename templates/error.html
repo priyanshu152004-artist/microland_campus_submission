@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+<h1>Something went wrong</h1>
+<p class="alert error">{{ message }}</p>
+<p><a class="button" href="{{ url_for('notes.library') }}">Back to notes</a></p>
+{% endblock %}

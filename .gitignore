@@ -1,0 +1,22 @@
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+.next/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local data
+*.db
+*.sqlite3
+
+# Editor and macOS
+.vscode/
+.DS_Store
