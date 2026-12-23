@@ -1,19 +1,3 @@
-<<<<<<< HEAD
-# StudyBuddy: Quiz module
-
-## Run
-1. npm install
-2. Copy .env.example to .env.local. Add your Gemini API key and a model name from Google AI Studio.
-3. npm run dev, then open http://localhost:3000/quiz
-
-## Flow
-QuizSetupForm -> api/quiz -> buildPrompt -> llm -> validateQuiz -> quiz/play -> saved attempt
-
-## Shared with teammates
-- lib/storage.js (Member 1): replace the demo note with real notes.
-- lib/llm.js (Member 2).
-- Saved attempt (Members 4 and 5): { id, noteIds, difficulty, createdAt, questions, answers }
-=======
 # StudyBuddy: AI Revision & Quiz Coach
 
 Team 3, Microland Campus Build Challenge. Add notes, get an AI summary and
@@ -41,8 +25,8 @@ To check the keys, run `python check_keys.py`. To run the tests, run
 |---|---|---|
 | Priyanshu Tiwari | priyanshu152004-artist | Notes Library, storage and LLM wrapper |
 | Sowmya | GadheSowmya | Study View |
-| Gulshan Kumar | gulshanbabu819 | Quiz Setup and Quiz |
-| Aditya Kumar | killingcammand | Results and Progress Dashboard |
+| Aditya Kumar | killingcammand | Quiz Setup and Quiz |
+| Gulshan Kumar | gulshanbabu819 | Results and Progress Dashboard |
 
 ## How it works
 
@@ -64,7 +48,6 @@ To check the keys, run `python check_keys.py`. To run the tests, run
 
 ## Status
 
-**Done:** Notes Library, storage, LLM wrapper
+**Done:** Notes Library, storage, LLM wrapper, Results, Progress Dashboard
 
-**Not done:** Study View, Quiz, Results, Progress Dashboard, change request
->>>>>>> 23e84d015d1b3108606cb71f23d061126ca6691b
+**Not done:** Study View, Quiz, change request

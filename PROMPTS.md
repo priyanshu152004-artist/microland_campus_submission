@@ -50,7 +50,7 @@ fixes.
 - **How I noticed:**
 - **How I fixed it:**
 
-## Gulshan Kumar (Quiz Setup and Quiz)
+## Aditya Kumar (Quiz Setup and Quiz)
 
 ### Key prompts
 
@@ -64,7 +64,7 @@ fixes.
 - **How I noticed:**
 - **How I fixed it:**
 
-## Aditya Kumar (Results and Progress Dashboard)
+## Gulshan Kumar (Results and Progress Dashboard)
 
 ### Key prompts
 
