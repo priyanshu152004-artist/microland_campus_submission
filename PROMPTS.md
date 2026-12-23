@@ -38,42 +38,48 @@ fixes.
 
 ## Sowmya (Study View)
 
-### Key prompts
+The first version of this code was drafted with Claude. The prompts below are
+shortened from the team's module brief in `TEAM_PLAN.md`. They are not from
+Sowmya's own chat.
 
-1.
-2.
-3.
+### Module prompts
+
+1. "Build the Study View: list notes, generate a summary, key concepts and at least 8 flashcards with `ask_json`, and save them."
+2. "Write `validate_study_set(data)` that rejects an empty summary, fewer than 3 concepts, fewer than 8 flashcards, or repeated fronts."
 
 ### Where the AI got it wrong
 
-- **What it did:**
-- **How I noticed:**
-- **How I fixed it:**
+Not recorded yet.
 
 ## Aditya Kumar (Quiz Setup and Quiz)
 
-### Key prompts
+The first version of this code was drafted with Claude. The prompts below are
+shortened from the team's module brief in `TEAM_PLAN.md`. They are not from
+Aditya's own chat.
 
-1.
-2.
-3.
+### Module prompts
+
+1. "Build the quiz: 5 to 10 questions, difficulty and type, one question at a time with a countdown timer."
+2. "Write `validate_quiz` that rejects wrong counts, repeated questions, answers not in the options, unknown topics, and quotes that are not in the note."
 
 ### Where the AI got it wrong
 
-- **What it did:**
-- **How I noticed:**
-- **How I fixed it:**
+The first quiz version was built in Next.js, so it could not
+use our notes or database. We found this when merging and moved it to Flask.
 
 ## Gulshan Kumar (Results and Progress Dashboard)
 
-### Key prompts
+The first version of this code was drafted with Claude. The prompts below are
+shortened from the team's module brief in `TEAM_PLAN.md`. They are not from
+Gulshan's own chat.
 
-1.
-2.
-3.
+### Module prompts
+
+1. "Build Results and Progress: score, topic scores, explanations, attempt history and a trend chart."
+2. "Write `weak_topics(attempts)` that adds up each topic across all attempts and returns those below 60%, weakest first."
 
 ### Where the AI got it wrong
 
-- **What it did:**
-- **How I noticed:**
-- **How I fixed it:**
+The first chart drew the first score label on top of the axis
+labels. A screenshot from the AI tool's browser test showed it. An inset now
+keeps the points clear of the axis.
