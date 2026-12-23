@@ -4,22 +4,28 @@ One section per member: 3 to 5 key prompts, and one AI mistake.
 
 ## Priyanshu Tiwari (Notes Library, storage and LLM wrapper)
 
-AI tool used: Claude. Prompts are from my chat, with small typo fixes.
+AI tool used: Claude. It wrote the first version of the code, and I used these
+questions to understand the design. Prompts are from my chat, with small typo
+fixes.
 
 ### Key prompts
 
-1. "We are going to use Python throughout. Let's make the repo first as required."
-   - Result: a Flask app with keys in `.env`, protected by `.gitignore`.
-2. "We are going to work on the 3rd problem statement, StudyBuddy. We are 4 in
-   total." (Sent with the problem statement and data pack.)
-   - Result: SQLite storage, one Flask blueprint per member, and an LLM wrapper
-     with validation, retry and a backup provider.
-3. "Give me the whole split-up in brief so the members can use it in their IDE."
-   - Result: clear file ownership and one shared question format.
-4. "I have only two hours. Go ahead and build it yourself."
-   - Result: the AI wrote the first version of the code.
+1. "Which database have we used?"
+   - Learned: SQLite, with five tables (`notes`, `study_sets`, `quizzes`,
+     `attempts`, `settings`). All SQL is in `db.py` and uses `?` placeholders.
+2. "Is there any other database we can use rather than only SQLite?"
+   - Decision: compared PostgreSQL, MySQL, MongoDB and others. Kept SQLite,
+     because this is a single-user app and it needs no server.
+3. "Describe the LLM wrapper better."
+   - Learned: `ask_json` validates each reply, retries once with the reason,
+     then moves from Gemini to Groq, then shows a clear message.
+4. "Are the other screens going to send the prompt request in JSON format or
+   destructured?"
+   - Learned: the request is plain text and the reply must be JSON. Each module
+     validates that JSON before it is saved or shown.
 5. "Explain the full flow of code for my functionality."
-   - Result: a walkthrough from the form, to `read_note`, to the database.
+   - Learned: form, then `add()`, then `read_note()` and the duplicate check,
+     then `db.add_note()`, then a redirect so a refresh does not add it twice.
 
 ### Where the AI got it wrong
 
