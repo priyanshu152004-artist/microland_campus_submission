@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | StudyBuddy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="{{ url_for('notes.library') }}">StudyBuddy</a>
+      {% for name, label, endpoint in [
+        ('notes', 'Notes', 'notes.library'), ('study', 'Study', 'study.choose'),
+        ('quiz', 'Quiz', 'quiz.setup'), ('progress', 'Progress', 'progress.dashboard')] %}
+      <a href="{{ url_for(endpoint) }}" {% if request.blueprint == name %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      <span class="profile">{{ profile_name }}</span>
+    </nav>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="alert {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

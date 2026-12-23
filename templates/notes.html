@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Notes{% endblock %}
+{% block content %}
+<h1>Notes Library</h1>
+
+<div class="columns">
+  <section>
+    <h2>Your notes ({{ notes|length }})</h2>
+    {% for note in notes %}
+    <article class="card">
+      <h3>{{ note.title }}</h3>
+      <p class="muted">{{ note.subject }} · {{ note.created_at|nice_date }}</p>
+      <details><summary>Read note</summary><div class="note-text">{{ note.content }}</div></details>
+      <div class="actions">
+        <a class="button" href="{{ url_for('study.view', note_id=note.id) }}">Study</a>
+        <a class="button secondary" href="{{ url_for('quiz.setup', note_id=note.id) }}">Take a quiz</a>
+        <form method="post" action="{{ url_for('notes.delete', note_id=note.id) }}"
+              onsubmit="return confirm('Delete this note? Past scores are kept.')">
+          <button class="danger">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% else %}
+    <p class="muted">No notes yet. Add your first one with the form.</p>
+    {% endfor %}
+  </section>
+
+  <aside>
+    <form class="card" method="post" action="{{ url_for('notes.add') }}" enctype="multipart/form-data">
+      <h2>Add notes</h2>
+      <label>Title <input name="title" maxlength="120" value="{{ form.title or '' }}" placeholder="Uses the file name if empty"></label>
+      <label>Subject <input name="subject" maxlength="60" value="{{ form.subject or '' }}" placeholder="General"></label>
+      <label>Upload a .md or .txt file <input type="file" name="file" accept=".md,.txt"></label>
+      <label>Or paste text <textarea name="content" rows="8">{{ form.content or '' }}</textarea></label>
+      <button>Add notes</button>
+    </form>
+    <form class="card" method="post" action="{{ url_for('notes.profile') }}">
+      <label>Profile name <input name="name" maxlength="40" value="{{ profile_name }}" required></label>
+      <button class="secondary">Save name</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}
