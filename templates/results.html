@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Results: {{ attempt.note_title }}</h1>
+
+<section class="card">
+  <h2>You scored {{ attempt.score }} out of {{ attempt.total }} ({{ percent }}%)</h2>
+  <p class="muted">{{ attempt.difficulty|capitalize }} · {{ attempt.seconds // 60 }} min {{ attempt.seconds % 60 }} sec · {{ attempt.created_at|nice_date }}</p>
+  <table>
+    <thead><tr><th>Topic</th><th>Correct</th><th>Score</th></tr></thead>
+    <tbody>
+      {% for name, score in topics.items() %}
+      <tr><td>{{ name }}</td><td>{{ score.correct }} / {{ score.total }}</td><td>{{ score.percent }}%</td></tr>
+      {% endfor %}
+      <tr><th>Total</th><th>{{ attempt.score }} / {{ attempt.total }}</th><th>{{ percent }}%</th></tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <a class="button" href="{{ url_for('quiz.setup') }}">New quiz</a>
+    <a class="button secondary" href="{{ url_for('progress.dashboard') }}">See progress</a>
+  </div>
+</section>
+
+<h2>Your answers</h2>
+{% for answer in attempt.answers %}
+<article class="card">
+  <p class="muted">Question {{ loop.index }} · {{ answer.topic }}</p>
+  <h3>{{ answer.question }}</h3>
+  {% if answer.is_correct %}
+  <p class="good">✓ Correct: {{ answer.answer }}</p>
+  {% else %}
+  <p class="bad">✗ Your answer: {{ answer.given or "Not answered" }}</p>
+  <p class="good">Correct answer: {{ answer.answer }}</p>
+  {% endif %}
+  <p>{{ answer.explanation }}</p>
+  <p class="muted">From your notes: “{{ answer.source_quote }}”</p>
+</article>
+{% endfor %}
+{% endblock %}
