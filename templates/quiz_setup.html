@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Quiz setup{% endblock %}
+{% block content %}
+<h1>Quiz setup</h1>
+{% if notes %}
+<form class="card" method="post" action="{{ url_for('quiz.create') }}" id="setup" style="max-width: 520px">
+  <label>Note
+    <select name="note_id" required>
+      {% for note in notes %}
+      <option value="{{ note.id }}" {% if note.id|string == form.note_id|string %}selected{% endif %}>{{ note.title }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Number of questions
+    <select name="count">
+      {% for n in counts %}<option {% if n|string == form.count|string %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Difficulty
+    <select name="difficulty">
+      {% for level in difficulties %}<option value="{{ level }}" {% if level == form.difficulty %}selected{% endif %}>{{ level|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Question type
+    <select name="quiz_type">
+      {% for value, name in quiz_types.items() %}<option value="{{ value }}" {% if value == form.quiz_type %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+  </label>
+  <button>Create quiz</button>
+</form>
+<script>
+  document.getElementById("setup").addEventListener("submit", (event) => {
+    const button = event.target.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Writing your quiz...";
+  });
+</script>
+{% else %}
+<p>You have no notes yet. <a href="{{ url_for('notes.library') }}">Add one first</a>.</p>
+{% endif %}
+{% endblock %}

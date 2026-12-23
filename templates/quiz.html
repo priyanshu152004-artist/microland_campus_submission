@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block head %}
+<style>
+  [hidden] { display: none !important; }  /* the shared button style would show them */
+  .bar { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  #timer { font-variant-numeric: tabular-nums; font-weight: 600; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-size: 20px; font-weight: 600; margin-bottom: 14px; padding: 0; }
+  .option { display: flex; gap: 10px; align-items: baseline; padding: 12px; margin-bottom: 8px;
+            border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .option:has(input:checked) { border-color: var(--accent); background: #eaf5f3; }
+</style>
+{% endblock %}
+{% block content %}
+<h1>{{ quiz.note_title }}</h1>
+<div class="bar"><span id="position"></span><span>Time left: <span id="timer"></span></span></div>
+
+<form class="card" method="post" action="{{ url_for('quiz.submit', quiz_id=quiz.id) }}" id="quiz">
+  {% for q in questions %}
+  {% set number = loop.index0 %}
+  <fieldset {% if number %}hidden{% endif %}>
+    <legend>{{ q.question }}</legend>
+    {% for option in q.options %}
+    <label class="option"><input type="radio" name="q{{ number }}" value="{{ option }}"> <span>{{ option }}</span></label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <input type="hidden" name="seconds" id="seconds" value="0">
+  <div class="actions">
+    <button type="button" class="secondary" id="previous">Previous</button>
+    <button type="button" id="next">Next</button>
+    <button id="finish">Finish quiz</button>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("quiz");
+  const questions = [...form.querySelectorAll("fieldset")];
+  const $ = (id) => document.getElementById(id);
+  const limit = {{ seconds }};
+  const started = Date.now();
+  let current = 0;
+  let sent = false;
+
+  function show(index) {
+    current = index;
+    questions.forEach((question, i) => { question.hidden = i !== index; });
+    $("position").textContent = `Question ${index + 1} of ${questions.length}`;
+    $("previous").hidden = index === 0;
+    $("next").hidden = index === questions.length - 1;
+    $("finish").hidden = index !== questions.length - 1;
+  }
+
+  // Use the clock, not a counter: browsers slow timers in background tabs.
+  const elapsed = () => Math.min(limit, Math.floor((Date.now() - started) / 1000));
+
+  function send() {
+    if (sent) return;  // never save the same attempt twice
+    sent = true;
+    clearInterval(ticker);
+    $("seconds").value = elapsed();
+    $("finish").disabled = true;
+    form.submit();
+  }
+
+  function tick() {
+    const left = limit - elapsed();
+    $("timer").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (left <= 0) send();
+  }
+
+  $("previous").addEventListener("click", () => show(current - 1));
+  $("next").addEventListener("click", () => show(current + 1));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (current < questions.length - 1) return show(current + 1);  // Enter key
+    const missed = questions.filter((q) => !q.querySelector("input:checked")).length;
+    if (!missed || confirm(`${missed} not answered. Finish anyway?`)) send();
+  });
+
+  const ticker = setInterval(tick, 500);
+  show(0);
+  tick();
+</script>
+{% endblock %}
