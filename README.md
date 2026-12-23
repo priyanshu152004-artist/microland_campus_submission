@@ -48,6 +48,6 @@ To check the keys, run `python check_keys.py`. To run the tests, run
 
 ## Status
 
-**Done:** Notes Library, storage, LLM wrapper, Quiz, Results, Progress Dashboard
+**Done:** Notes Library, storage, LLM wrapper, Study View, Quiz, Results, Progress Dashboard
 
-**Not done:** Study View, change request
+**Not done:** Change request
