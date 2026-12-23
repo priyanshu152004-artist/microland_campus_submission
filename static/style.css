@@ -4,6 +4,7 @@
   --accent: #0b6b62; --good: #1a7340; --bad: #b3261e;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* .button's display would override it */
 body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--page); }
 header { background: #fff; border-bottom: 1px solid var(--line); }
 nav, main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
