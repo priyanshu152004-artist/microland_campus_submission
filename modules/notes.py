@@ -40,6 +40,19 @@ def read_note(form, upload):
     return title[:120], subject[:60], content
 
 
+def normalise(text):
+    """Lower-case and collapse spaces, so only real differences count."""
+    return " ".join(text.lower().split())
+
+
+def find_duplicate(content):
+    """Return a saved note with the same text, or None."""
+    for note in db.list_notes():
+        if normalise(note["content"]) == normalise(content):
+            return note
+    return None
+
+
 @bp.get("/")
 def library():
     return render_template("notes.html", notes=db.list_notes(), form={})
@@ -49,6 +62,9 @@ def library():
 def add():
     try:
         title, subject, content = read_note(request.form, request.files.get("file"))
+        duplicate = find_duplicate(content)
+        if duplicate:
+            raise ValueError(f"You already have this note, saved as “{duplicate['title']}”.")
     except ValueError as exc:
         flash(str(exc), "error")
         # Show the page again with what they typed, so nothing is lost.

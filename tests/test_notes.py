@@ -41,7 +41,7 @@ class NotesTest(unittest.TestCase):
             self.assertIn(subject, page)
 
     def test_pasted_note_is_saved(self):
-        self.assertEqual(self.add(title="Pasted", content=LONG_TEXT).status_code, 302)
+        self.assertEqual(self.add(title="Pasted", content="Pasted. " + LONG_TEXT).status_code, 302)
         self.assertEqual(db.list_notes()[0]["title"], "Pasted")
 
     def test_uploaded_file_uses_its_name_as_title(self):
@@ -53,6 +53,12 @@ class NotesTest(unittest.TestCase):
 
     def test_short_note_is_rejected(self):
         self.assert_rejected(self.add(title="Short", content="too short"), "at least 200")
+
+    def test_same_text_is_rejected_as_duplicate(self):
+        db.add_note("Original", "Test", "Duplicate. " + LONG_TEXT)
+        self.before += 1
+        same_text = "DUPLICATE.   " + LONG_TEXT.upper()  # only case and spaces differ
+        self.assert_rejected(self.add(title="Copy", content=same_text), "already have this note")
 
     def test_deleting_a_note_keeps_past_scores(self):
         note = db.get_note(db.add_note("Temporary", "Test", LONG_TEXT))
