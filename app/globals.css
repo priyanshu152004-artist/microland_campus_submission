@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; background: #f5f7fb; color: #172033; margin: 0; }
+main { max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; margin: 1rem 0; }
+select, button { font: inherit; padding: .6rem .9rem; border: 1px solid #9aa6bd; border-radius: 6px; background: #fff; color: inherit; }
+select { display: block; width: 100%; margin-top: .3rem; }
+button { cursor: pointer; }
+.option { display: block; width: 100%; text-align: left; margin: .5rem 0; }
+.selected, .primary { background: #2447a8; border-color: #2447a8; color: #fff; }
+button:disabled { opacity: .5; }
+.error { color: #b00020; }
