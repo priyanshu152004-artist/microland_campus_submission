@@ -35,6 +35,17 @@ To check the keys, run `python check_keys.py`. To run the tests, run
 - **Bad AI output:** every reply is validated in code. We retry once per
   provider, then switch to the backup, then show a clear message.
 
+## LLM wrapper
+
+`llm.py` is the only file that talks to the AI. Modules call
+`ask_json(system, prompt, validate)`, where `validate` is their own check.
+
+1. Send the instructions and the note to Gemini, and ask for JSON.
+2. Run the module's check on the reply. If it passes, return the data.
+3. If it fails, send the reason back and ask once more.
+4. If the reply is still bad, or Gemini is slow, down or rate limited, use Groq.
+5. If Groq fails too, show a clear message. Nothing is saved and the app keeps running.
+
 ## Status
 
 **Done:** Notes Library, storage, LLM wrapper
